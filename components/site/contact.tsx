@@ -8,7 +8,7 @@ function Pending() {
 }
 
 export function Contact() {
-  const { addressLines, phone, email } = site.contact;
+  const { addressLines, email } = site.contact;
   return (
     <section
       id="contact"
@@ -53,16 +53,6 @@ export function Contact() {
                       <span className="block">
                         {site.city}, {site.region}, {site.country}
                       </span>
-                    )}
-                  </dd>
-                </div>
-                <div className="py-6">
-                  <dt className="eyebrow text-white/60">Phone</dt>
-                  <dd className="mt-2 text-lg">
-                    {phone ? (
-                      <a className="link-underline" href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>
-                    ) : (
-                      <Pending />
                     )}
                   </dd>
                 </div>

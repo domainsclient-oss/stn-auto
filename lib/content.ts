@@ -75,27 +75,15 @@ export const products = [
 export const facilities = [
   {
     title: "Plant Exterior",
+    showCaption: true,
     image: "/images/infra-plant.webp",
     alt: "Modern industrial manufacturing building at dusk",
     width: 2000,
     height: 1116,
   },
   {
-    title: "Office Area",
-    image: "/images/infra-office.webp",
-    alt: "Minimal corporate office interior with large windows",
-    width: 2000,
-    height: 1493,
-  },
-  {
-    title: "Conference Hall",
-    image: "/images/infra-conference.webp",
-    alt: "Conference room with a long table and chairs",
-    width: 2000,
-    height: 1493,
-  },
-  {
     title: "Inspection Facility",
+    showCaption: false,
     image: "/images/infra-inspection.webp",
     alt: "Fabric inspection area with racks of fabric rolls",
     width: 2000,
@@ -103,6 +91,7 @@ export const facilities = [
   },
   {
     title: "Inspection Machine",
+    showCaption: false,
     image: "/images/infra-inspection-machine.webp",
     alt: "Fabric inspection machine with a backlit panel",
     width: 2000,
@@ -110,32 +99,35 @@ export const facilities = [
   },
 ] as const;
 
-export type SpecTable = {
-  caption?: string;
-  columns: string[];
-  rows: (string | number)[][];
-};
+/**
+ * Machinery groups. Each item is a machine (or capacity type) with an optional
+ * process label and a short plain-language description of what it does.
+ * Descriptions explain the process in general terms; no quantities or capacities.
+ */
+export type MachineItem = { name: string; process?: string; description: string };
 
 export const machinery: {
   key: string;
   title: string;
   image: string;
   alt: string;
-  tables?: SpecTable[];
-  list?: { label: string; value: string }[];
+  items: MachineItem[];
 }[] = [
   {
     key: "A",
     title: "Knitting",
     image: "/images/machine-knitting.webp",
     alt: "Industrial warp knitting machine with yarn beams",
-    tables: [
+    items: [
       {
-        columns: ["Machinery", "Quantity"],
-        rows: [
-          ["Warp Knit Machine", 3],
-          ["Weft Knit Machine", 2],
-        ],
+        name: "Warp Knit Machine",
+        description:
+          "Forms fabric from parallel warp yarns looped lengthwise, producing stable, run-resistant knits. Used for automotive seat fabrics and warp knit scrims.",
+      },
+      {
+        name: "Weft Knit Machine",
+        description:
+          "Builds fabric from yarn fed across the width in continuous loops, giving stretch and a soft drape. Used for circular weft knit scrims.",
       },
     ],
   },
@@ -144,13 +136,18 @@ export const machinery: {
     title: "Washing & Heat Setting",
     image: "/images/machine-stenter.webp",
     alt: "Stenter heat-setting machine in a textile finishing plant",
-    tables: [
+    items: [
       {
-        columns: ["Machinery", "Process", "Quantity"],
-        rows: [
-          ["Stenter Machine", "Heat Set Dry", 3],
-          ["Continuous Bleaching Machine", "Washing", 1],
-        ],
+        name: "Stenter Machine",
+        process: "Heat Set Dry",
+        description:
+          "Holds the fabric at a set width on pin chains while hot air dries and heat-sets it, fixing its dimensions for consistent, stable fabric.",
+      },
+      {
+        name: "Continuous Bleaching Machine",
+        process: "Washing",
+        description:
+          "Washes the fabric in a continuous run, removing oils and impurities so it is clean and ready for even dyeing and finishing.",
       },
     ],
   },
@@ -159,24 +156,16 @@ export const machinery: {
     title: "Dyeing – Long Jet",
     image: "/images/machine-dyeing.webp",
     alt: "Row of long jet textile dyeing machines",
-    tables: [
+    items: [
       {
-        caption: "Dyeing capacity",
-        columns: ["Capacity", "Quantity"],
-        rows: [
-          ["500 KG", 3],
-          ["300 KG", 1],
-          ["200 KG", 3],
-          ["100 KG", 2],
-        ],
+        name: "Dyeing Capacity",
+        description:
+          "Long jet dyeing machines circulate fabric through the dye bath under controlled temperature and pressure, giving even, repeatable shades across production batches.",
       },
       {
-        caption: "Sampling capacity",
-        columns: ["Capacity", "Quantity"],
-        rows: [
-          ["50 KG", 1],
-          ["25 KG", 2],
-        ],
+        name: "Sampling Capacity",
+        description:
+          "Smaller sampling machines produce lab dips and trial lots, so colours can be developed and approved before bulk dyeing begins.",
       },
     ],
   },
@@ -185,9 +174,17 @@ export const machinery: {
     title: "Brushing & Raising",
     image: "/images/machine-brushing.webp",
     alt: "Raising machine rollers lifting the pile of a knitted fabric",
-    list: [
-      { label: "Brushing", value: "2 machines" },
-      { label: "Raising", value: "2 machines" },
+    items: [
+      {
+        name: "Brushing",
+        description:
+          "Passes the fabric over rotating bristle rollers to lift and align the surface fibres, creating a smooth, uniform and soft hand-feel.",
+      },
+      {
+        name: "Raising",
+        description:
+          "Uses wire-covered rollers to draw fibres out of the knit and build a fine pile, adding softness, warmth and a velvety surface.",
+      },
     ],
   },
 ];

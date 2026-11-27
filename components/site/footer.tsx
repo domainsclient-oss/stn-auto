@@ -1,4 +1,4 @@
-import { ArrowUp, Mail, Phone } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { navItems, site } from "@/lib/site";
 import { Wordmark } from "./wordmark";
 
@@ -59,7 +59,7 @@ export function SiteFooter() {
               ))}
             </address>
 
-            {/* Email and phone, each with an icon */}
+            {/* Email with an icon */}
             <ul className="mt-6 space-y-3 text-sm">
               {site.contact.email ? (
                 <li>
@@ -71,19 +71,6 @@ export function SiteFooter() {
                       <Mail className="size-4" strokeWidth={1.6} aria-hidden />
                     </span>
                     <span className="link-underline">{site.contact.email}</span>
-                  </a>
-                </li>
-              ) : null}
-              {site.contact.phone ? (
-                <li>
-                  <a
-                    href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}
-                    className="group inline-flex items-center gap-3 text-white/75 transition-colors hover:text-white"
-                  >
-                    <span className="inline-flex size-9 shrink-0 items-center justify-center border border-white/20 transition-colors group-hover:border-white group-hover:bg-white group-hover:text-ink">
-                      <Phone className="size-4" strokeWidth={1.6} aria-hidden />
-                    </span>
-                    <span className="link-underline tabular-nums">{site.contact.phone}</span>
                   </a>
                 </li>
               ) : null}

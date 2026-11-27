@@ -4,15 +4,14 @@ import { cn } from "@/lib/utils";
 import { ImageReveal, Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
-// Editorial grid: a full-bleed lead image, then an asymmetric 2+2 rhythm.
-// On tablet/desktop each left/right pair shares one height (widths unchanged);
+// Editorial grid: a full-bleed lead image, then an asymmetric wide/narrow pair.
+// On tablet/desktop the pair shares one height (widths unchanged);
 // phones keep each photo's natural aspect ratio.
+// Entries match `facilities` in lib/content.ts by position.
 const pairHeight = "md:aspect-auto md:h-[clamp(320px,36vw,560px)]";
 
 const layout = [
   { cell: "md:col-span-12", frame: "aspect-[16/9] md:aspect-[21/9]", sizes: "100vw" },
-  { cell: "md:col-span-5", frame: `aspect-[4/5] ${pairHeight}`, sizes: "(min-width: 768px) 42vw, 100vw" },
-  { cell: "md:col-span-7", frame: `aspect-[4/3] ${pairHeight}`, sizes: "(min-width: 768px) 58vw, 100vw" },
   { cell: "md:col-span-7", frame: `aspect-[16/10] ${pairHeight}`, sizes: "(min-width: 768px) 58vw, 100vw" },
   { cell: "md:col-span-5", frame: `aspect-[4/3] ${pairHeight}`, sizes: "(min-width: 768px) 42vw, 100vw" },
 ];
@@ -64,17 +63,20 @@ export function Infrastructure() {
                     className="pointer-events-none absolute inset-3 scale-[0.97] border border-white/70 opacity-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-100 group-hover:opacity-100 md:inset-5"
                   />
                 </ImageReveal>
-                <Reveal y={10}>
-                  <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-white/15 pt-4">
-                    <span className="display text-lg transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-1.5 md:text-xl">
-                      {f.title}
-                    </span>
-                    <span
-                      aria-hidden
-                      className="h-px w-12 origin-right scale-x-50 bg-white/50 transition-[transform,background-color] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100 group-hover:bg-white"
-                    />
-                  </figcaption>
-                </Reveal>
+                {/* Caption text only where enabled in lib/content.ts (`showCaption`) */}
+                {f.showCaption ? (
+                  <Reveal y={10}>
+                    <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-white/15 pt-4">
+                      <span className="display text-lg transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-1.5 md:text-xl">
+                        {f.title}
+                      </span>
+                      <span
+                        aria-hidden
+                        className="h-px w-12 origin-right scale-x-50 bg-white/50 transition-[transform,background-color] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100 group-hover:bg-white"
+                      />
+                    </figcaption>
+                  </Reveal>
+                ) : null}
               </figure>
             </li>
           ))}

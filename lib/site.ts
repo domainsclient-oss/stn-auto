@@ -27,12 +27,6 @@ export const site = {
     streetAddress:
       "Plot No.D-26/3, Road No.15, Hojiwala, Industrial Estate, Sachinpalsana Highway",
     postalCode: "394230",
-    /**
-     * TODO: DUMMY number — replace with STN AUTO's real phone, then set
-     * `phoneIsPlaceholder` to false so it is also published to search engines.
-     */
-    phone: "+91 00000 00000" as string,
-    phoneIsPlaceholder: true as boolean,
     /** Enquiry inbox; the enquiry form opens the visitor's email app addressed here. */
     email: "info@stnauto.in" as string,
   },

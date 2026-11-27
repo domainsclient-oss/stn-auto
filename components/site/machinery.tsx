@@ -1,59 +1,21 @@
 import Image from "next/image";
-import { machinery, type SpecTable } from "@/lib/content";
+import { machinery, type MachineItem } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { ImageReveal, Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
-function Spec({ table }: { table: SpecTable }) {
-  const last = table.columns.length - 1;
+/** One machine (or capacity type): name, optional process label, short description. */
+function MachineRow({ item }: { item: MachineItem }) {
   return (
-    <table className="w-full border-collapse text-left">
-      {table.caption ? (
-        <caption className="eyebrow pb-3 text-left text-ink/60">{table.caption}</caption>
-      ) : null}
-      <thead>
-        <tr className="border-b border-ink">
-          {table.columns.map((col, i) => (
-            <th
-              key={col}
-              scope="col"
-              className={cn(
-                "eyebrow py-3 font-normal text-ink/60",
-                i === last && "text-right",
-              )}
-            >
-              {col}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {table.rows.map((row) => (
-          <tr
-            key={row.join("-")}
-            className="border-b border-ink/12 transition-colors hover:bg-ink/[0.035]"
-          >
-            {row.map((cell, i) =>
-              i === 0 ? (
-                <th key={i} scope="row" className="py-4 pr-4 font-medium">
-                  {cell}
-                </th>
-              ) : (
-                <td
-                  key={i}
-                  className={cn(
-                    "py-4 pr-4 text-ink/70",
-                    i === last && "pr-0 text-right font-mono text-lg tabular-nums text-ink",
-                  )}
-                >
-                  {cell}
-                </td>
-              ),
-            )}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <li className="border-b border-ink/12 py-5 first:pt-0">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h4 className="text-lg font-medium">{item.name}</h4>
+        {item.process ? (
+          <span className="eyebrow border border-ink/25 px-2 py-0.5 text-ink/70">{item.process}</span>
+        ) : null}
+      </div>
+      <p className="mt-2 max-w-xl text-[0.95rem] leading-relaxed text-ink/70">{item.description}</p>
+    </li>
   );
 }
 
@@ -110,26 +72,12 @@ export function Machinery() {
                     </div>
                   </Reveal>
 
-                  <Reveal delay={0.1} className="mt-6 space-y-10">
-                    {group.tables?.map((t, ti) => <Spec key={ti} table={t} />)}
-                    {group.list ? (
-                      <dl className="grid grid-cols-2 border-t border-ink">
-                        {group.list.map((item, li) => (
-                          <div
-                            key={item.label}
-                            className={cn("py-6", li === 0 ? "border-r border-ink/12 pr-6" : "pl-6")}
-                          >
-                            <dt className="eyebrow text-ink/60">{item.label}</dt>
-                            <dd className="mt-3">
-                              <span className="display text-5xl tabular-nums">
-                                {item.value.split(" ")[0]}
-                              </span>{" "}
-                              <span className="text-ink/60">{item.value.split(" ").slice(1).join(" ")}</span>
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    ) : null}
+                  <Reveal delay={0.1} className="mt-6">
+                    <ul>
+                      {group.items.map((item) => (
+                        <MachineRow key={item.name} item={item} />
+                      ))}
+                    </ul>
                   </Reveal>
                 </div>
               </article>

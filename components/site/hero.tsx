@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, MapPin } from "lucide-react";
 import { site } from "@/lib/site";
 import { HeroMedia } from "./hero-media";
 
@@ -75,10 +75,14 @@ export function Hero() {
           className="mt-12 grid grid-cols-2 border-t border-white/15 pt-6 text-white/60 md:mt-16 md:grid-cols-4 animate-rise"
           style={{ animationDelay: "0.65s" }}
         >
-          <div className="py-2">
-            <dt className="eyebrow text-white/60">Location</dt>
-            <dd className="mt-2 text-sm text-white">
-              {site.city}, {site.region}, {site.country}
+          {/* Location is highlighted: icon, bolder/larger text and a frosted panel */}
+          <div className="col-span-2 py-2 md:col-span-1 md:pr-6">
+            <dt className="eyebrow text-white/75">Location</dt>
+            <dd className="mt-2 inline-flex items-center gap-2.5 border border-white/30 bg-white/10 px-3.5 py-2 text-base font-semibold text-white backdrop-blur-md md:text-lg">
+              <MapPin className="size-4 shrink-0 md:size-5" strokeWidth={2} aria-hidden />
+              <span>
+                {site.city}, {site.region}, {site.country}
+              </span>
             </dd>
           </div>
           <div className="py-2">

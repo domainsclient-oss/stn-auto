@@ -1,7 +1,5 @@
 import { About } from "@/components/site/about";
 import { Contact } from "@/components/site/contact";
-import { Customers } from "@/components/site/customers";
-import { Equipment } from "@/components/site/equipment";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
@@ -10,12 +8,11 @@ import { Machinery } from "@/components/site/machinery";
 import { Process } from "@/components/site/process";
 import { Products } from "@/components/site/products";
 import { Quality } from "@/components/site/quality";
-import { Storage } from "@/components/site/storage";
 import { VisionMission } from "@/components/site/vision-mission";
 import { site } from "@/lib/site";
 
 function OrganizationJsonLd() {
-  const { email, phone, phoneIsPlaceholder } = site.contact;
+  const { email } = site.contact;
   const data = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -33,8 +30,6 @@ function OrganizationJsonLd() {
       addressCountry: "IN",
     },
     ...(email ? { email } : {}),
-    // The dummy phone number is never published to search engines
-    ...(phone && !phoneIsPlaceholder ? { telephone: phone } : {}),
     hasCredential: {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "certification",
@@ -59,15 +54,12 @@ export default function Home() {
         <Hero />
         <About />
         <VisionMission />
-        <Customers />
         <Products />
         <Process />
         <Quality />
         <Infrastructure />
         <Machinery />
-        <Storage />
         <Contact />
-        <Equipment />
       </main>
       <SiteFooter />
     </>
