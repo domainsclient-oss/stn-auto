@@ -75,7 +75,7 @@ export const products = [
 export const facilities = [
   {
     title: "Plant Exterior",
-    showCaption: true,
+    showCaption: false,
     image: "/images/infra-plant.webp",
     alt: "Modern industrial manufacturing building at dusk",
     width: 2000,
