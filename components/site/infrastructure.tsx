@@ -50,6 +50,7 @@ export function Infrastructure() {
                     alt={f.alt}
                     fill
                     sizes={layout[i].sizes}
+                    style={"focus" in f ? { objectPosition: f.focus } : undefined}
                     className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] will-change-transform group-hover:scale-[1.06]"
                   />
                   {/* Hover: a light wash lifts off the photo... */}

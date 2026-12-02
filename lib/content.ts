@@ -74,12 +74,14 @@ export const products = [
 
 export const facilities = [
   {
-    title: "Plant Exterior",
+    title: "Production Floor",
     showCaption: false,
-    image: "/images/infra-plant.webp",
-    alt: "Modern industrial manufacturing building at dusk",
-    width: 2000,
-    height: 1116,
+    image: "/images/infra-production-floor.webp",
+    alt: "Operator running a fabric machine on the production floor, with a large fabric roll behind",
+    width: 2400,
+    height: 1600,
+    // Crop anchor for the wide frame: keeps the operator's face and the fabric roll in view
+    focus: "50% 35%",
   },
   {
     title: "Inspection Facility",
