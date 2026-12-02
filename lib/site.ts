@@ -19,9 +19,11 @@ export const site = {
   contact: {
     /** Registered address, one line per entry (shown in the footer and Contact section). */
     addressLines: [
-      "Plot No.D-26/3, Road No.15, Hojiwala, Industrial Estate,",
+      "Plot No.D-26/3, Road No.15,",
+      "Hojiwala, Industrial Estate,",
+      "Sachinpalsana Highway, Surat,",
       // Non-breaking spaces + a word joiner after the dash keep "India – 394230" together
-      "Sachinpalsana Highway, Surat, Gujarat, India –⁠ 394230",
+      "Gujarat, India –⁠ 394230",
     ] as string[],
     /** Street part and PIN code, used for search-engine structured data. */
     streetAddress:
