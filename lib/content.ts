@@ -257,7 +257,7 @@ export const equipment: { division: string; items: EquipmentItem[] }[] = [
  */
 export const processSteps = [
   { name: "Master Chip Development", phase: "Development", image: "/images/process-01-master-chip.webp", alt: "Knitted fabric swatches and colour chips laid out on a design desk" },
-  { name: "Yarn Preparation", phase: "Preparation", image: "/images/process-02-yarn.webp", alt: "Yarn cones prepared on a creel" },
+  { name: "Yarn Preparation", phase: "Preparation", image: "/images/process-02-yarn-v2.webp", alt: "Yarn cones prepared on a creel" },
   { name: "Warping Process", phase: "Preparation", image: "/images/process-03-warping.webp", alt: "Warping machine winding parallel yarns onto a warp beam" },
   { name: "Knitting Process", phase: "Fabric formation", image: "/images/process-04-knitting.webp", alt: "Warp knitting machine producing dark seat fabric" },
   { name: "Dyeing Process", phase: "Wet processing", image: "/images/process-05-dyeing.webp", alt: "Jet dyeing machine in a dye house" },

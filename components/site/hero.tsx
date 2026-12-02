@@ -11,7 +11,7 @@ export function Hero() {
     >
       <HeroMedia />
       {/* Readability: a light wash keeps the photo's colour; the scrim sits only where the copy is */}
-      <div aria-hidden className="absolute inset-0 bg-ink/25" />
+      <div aria-hidden className="absolute inset-0 bg-ink/40" />
       <div
         aria-hidden
         className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/0"
