@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: [
       {
-        url: "/video/hero-poster-v4.jpg",
+        url: "/video/hero-poster-v3.jpg",
         width: 1920,
         height: 1080,
         alt: "Close-up of automotive fabric on a warp knitting machine",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description: site.description,
-    images: ["/video/hero-poster-v4.jpg"],
+    images: ["/video/hero-poster-v3.jpg"],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false, email: false, address: false },
