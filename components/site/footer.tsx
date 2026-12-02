@@ -52,7 +52,7 @@ export function SiteFooter() {
             <p className="eyebrow font-bold text-white">Address</p>
             <address className="mt-5 border-l-2 border-white/20 pl-4 text-sm leading-relaxed text-white/75 not-italic">
               <span className="block font-medium text-white">{site.name}</span>
-              {site.contact.addressLines.map((line) => (
+              {site.contact.footerAddressLines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
