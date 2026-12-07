@@ -20,22 +20,22 @@ export const site = {
     /** Contact section address, one line per entry (four lines). */
     addressLines: [
       "Plot No.D-26/3, Road No.15,",
-      "Hojiwala, Industrial Estate,",
-      "Sachinpalsana Highway, Surat,",
+      "Hojiwala Industrial Estate,",
+      "Sachin Palsana Highway, Surat,",
       // Non-breaking spaces + a word joiner after the dash keep "India – 394230" together
       "Gujarat, India –⁠ 394230",
     ] as string[],
     /** Footer address: the original two-line format (the Contact section uses `addressLines`). */
     footerAddressLines: [
-      "Plot No.D-26/3, Road No.15, Hojiwala, Industrial Estate,",
+      "Plot No.D-26/3, Road No.15, Hojiwala Industrial Estate,",
       // Non-breaking spaces + a word joiner after the dash keep "India – 394230" together
-      "Sachinpalsana Highway, Surat, Gujarat, India –⁠ 394230",
+      "Sachin Palsana Highway, Surat, Gujarat, India –⁠ 394230",
     ] as string[],
     /** Street part and PIN code, used for search-engine structured data. */
     streetAddress:
-      "Plot No.D-26/3, Road No.15, Hojiwala, Industrial Estate, Sachinpalsana Highway",
+      "Plot No.D-26/3, Road No.15, Hojiwala Industrial Estate, Sachin Palsana Highway",
     postalCode: "394230",
-    /** Enquiry inbox; the enquiry form opens the visitor's email app addressed here. */
+    /** Enquiry inbox, shown in the footer and Contact section. */
     email: "info@stnauto.in" as string,
   },
   /**

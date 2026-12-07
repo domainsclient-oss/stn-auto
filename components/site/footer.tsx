@@ -1,6 +1,6 @@
 import { ArrowUp, Mail } from "lucide-react";
 import { navItems, site } from "@/lib/site";
-import { Wordmark } from "./wordmark";
+import Image from "next/image";
 
 // Footer menu split into two headed columns (rename headings here).
 const menuColumns = [
@@ -19,8 +19,20 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           {/* Brand */}
           <div className="md:col-span-5 lg:col-span-4">
-            <a href="#home" aria-label={`${site.name}, back to top`} className="inline-block">
-              <Wordmark />
+            {/* Footer-only logo: the original "STN Auto Logo.svg" in its own colours, on a white panel */}
+            <a
+              href="#home"
+              aria-label={`${site.name}, back to top`}
+              className="inline-block bg-white px-4 py-3"
+            >
+              <Image
+                src="/images/STN%20Auto%20Logo.svg"
+                alt={site.name}
+                width={816}
+                height={351}
+                unoptimized
+                className="h-14 w-auto"
+              />
             </a>
             <p className="eyebrow mt-6 text-white/60">{site.tagline}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
