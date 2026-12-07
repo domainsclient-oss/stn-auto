@@ -74,30 +74,30 @@ export const products = [
 
 export const facilities = [
   {
-    title: "Production Floor",
+    title: "Knitting Line",
     showCaption: false,
-    image: "/images/infra-production-floor.webp",
-    alt: "Operator running a fabric machine on the production floor, with a large fabric roll behind",
-    width: 2400,
-    height: 1600,
-    // Crop anchor for the wide frame: keeps the operator's face and the fabric roll in view
-    focus: "50% 35%",
+    // Top slot plays a muted background loop; `image` is its still (loading / reduced motion)
+    image: "/video/infra-plant-poster.jpg",
+    video: { webm: "/video/infra-plant-loop.webm", mp4: "/video/infra-plant-loop.mp4" },
+    alt: "Knitting machine at the plant with white fabric running over the rollers",
+    width: 1280,
+    height: 720,
   },
   {
-    title: "Plant Floor",
+    title: "Knitting Machine",
     showCaption: false,
-    image: "/images/infra-plant-floor.webp",
-    alt: "Production floor with fabric machines, fabric rolls and green steel framing",
+    image: "/images/infra-row2-left.webp",
+    alt: "Knitting machine producing white fabric panels beneath large yarn beams",
     width: 2400,
-    height: 1600,
+    height: 1350,
   },
   {
-    title: "PUR Lamination",
+    title: "Fabric Production",
     showCaption: false,
-    image: "/images/infra-pur-lamination.webp",
-    alt: "PUR lamination rollers bonding textured seat fabric to a foam layer",
+    image: "/images/infra-row2-right.webp",
+    alt: "Long knitting machine producing beige seat fabric with a red edge line",
     width: 2400,
-    height: 1600,
+    height: 1800,
   },
 ] as const;
 

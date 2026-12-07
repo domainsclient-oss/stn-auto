@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { facilities } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { InViewVideo } from "./in-view-video";
 import { ImageReveal, Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
@@ -45,14 +46,24 @@ export function Infrastructure() {
                   delay={0.05 * (i % 2)}
                   className={cn("relative w-full bg-ink-2", layout[i].frame)}
                 >
-                  <Image
-                    src={f.image}
-                    alt={f.alt}
-                    fill
-                    sizes={layout[i].sizes}
-                    style={"focus" in f ? { objectPosition: f.focus } : undefined}
-                    className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] will-change-transform group-hover:scale-[1.06]"
-                  />
+                  {"video" in f ? (
+                    // Muted background loop; loads only near the viewport
+                    <InViewVideo
+                      webm={f.video.webm}
+                      mp4={f.video.mp4}
+                      poster={f.image}
+                      label={f.alt}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] will-change-transform group-hover:scale-[1.06]"
+                    />
+                  ) : (
+                    <Image
+                      src={f.image}
+                      alt={f.alt}
+                      fill
+                      sizes={layout[i].sizes}
+                      className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] will-change-transform group-hover:scale-[1.06]"
+                    />
+                  )}
                   {/* Hover: a light wash lifts off the photo... */}
                   <span
                     aria-hidden

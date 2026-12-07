@@ -11,7 +11,7 @@ const pillars = [
   },
   {
     title: "OEM standards",
-    body: "Products manufactured according to OEM standards: HMI & KMI.",
+    body: "Products manufactured according to OEM standards.",
   },
   {
     title: "Fabric inspection",
