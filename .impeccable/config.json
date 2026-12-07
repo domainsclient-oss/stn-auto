@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-07T07:25:33.472Z",
+        "reason": "Claude: HTML email body; mail clients (Gmail, Outlook) do not load web fonts, so a web-safe stack like Arial/Helvetica is required"
+      }
+    ]
+  }
+}

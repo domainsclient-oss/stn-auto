@@ -1,3 +1,4 @@
+import { sendEnquiryEmail } from "@/lib/enquiry-email";
 import { appendEnquiryRow } from "@/lib/google-sheets";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -8,8 +9,8 @@ const LIMITS = { name: 120, company: 160, email: 254, phone: 32, message: 2000 }
 type Field = keyof typeof LIMITS;
 
 /**
- * Receives the contact form and saves it as a row in the "STN Auto" tab of the
- * website-leads Google Sheet.
+ * Receives the contact form, saves it as a row in the "STN Auto" tab of the
+ * website-leads Google Sheet and emails it to ADMIN_EMAIL.
  */
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -48,19 +49,24 @@ export async function POST(request: Request) {
     timeStyle: "short",
   });
 
-  try {
-    await appendEnquiryRow([
+  // Save to the sheet and email the team at the same time. The visitor sees success if
+  // either worked, so one failing service never loses an enquiry.
+  const [sheet, mail] = await Promise.allSettled([
+    appendEnquiryRow([
       submitted,
       enquiry.name,
       enquiry.company,
       enquiry.email,
       enquiry.phone,
       enquiry.message,
-    ]);
-  } catch (error) {
-    console.error("Could not save enquiry to Google Sheets:", error);
+    ]),
+    sendEnquiryEmail({ submitted, ...enquiry }),
+  ]);
+  if (sheet.status === "rejected") console.error("Could not save enquiry to Google Sheets:", sheet.reason);
+  if (mail.status === "rejected") console.error("Could not email enquiry:", mail.reason);
+
+  if (sheet.status === "rejected" && mail.status === "rejected") {
     return Response.json({ error: "We could not send your enquiry right now." }, { status: 502 });
   }
-
   return Response.json({ ok: true });
 }
